@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(git -C \"C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard\" log --oneline -20)",
+      "Bash(git -C \"C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard\" branch -a)",
+      "Bash(git -C \"C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard\" log --all --oneline)",
+      "Bash(node --version:*)",
+      "Bash(npm --version)",
+      "Bash(npm install:*)",
+      "Bash(timeout:*)",
+      "Bash(npx vite:*)",
+      "Bash(node -e:*)",
+      "Bash(node --eval \"process.chdir\\(''C:/Users/alxsl/merchant-profile-dashboard/server''\\); require\\(process.cwd\\(\\) + ''/db''\\).initDb\\(\\).then\\(\\(\\) => { const express = require\\(process.cwd\\(\\) + ''/node_modules/express''\\); const app = express\\(\\); app.use\\(express.json\\(\\)\\); app.use\\(''/api/settings'', require\\(process.cwd\\(\\) + ''/routes/settings''\\)\\); const s = app.listen\\(3099, \\(\\) => { fetch\\(''http://localhost:3099/api/settings''\\).then\\(r => r.json\\(\\)\\).then\\(d => { console.log\\(''OK:'', JSON.stringify\\(d\\)\\); s.close\\(\\); process.exit\\(0\\); }\\); }\\); }\\)\")",
+      "Bash(node --eval:*)",
+      "WebFetch(domain:developer.atlassian.com)",
+      "Bash(node:*)",
+      "Bash(curl:*)",
+      "Bash(ping:*)",
+      "Bash(npx:*)",
+      "Bash(npm run build:*)",
+      "WebFetch(domain:developers.hubspot.com)",
+      "WebFetch(domain:community.hubspot.com)",
+      "Bash(python:*)",
+      "Bash(cmd /c \"cd C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard\\\\client && npx vite build\")",
+      "Bash(cmd.exe /c \"cd /d C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard\\\\client && npm run build\")",
+      "Bash(powershell.exe -Command \"Set-Location ''C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard\\\\client''; npm run build 2>&1\")",
+      "Bash(powershell.exe -Command \"Set-Location ''C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard''; node -e \"\"const initSqlJs = require\\(''sql.js''\\); const fs = require\\(''fs''\\); \\(async \\(\\) => { const SQL = await initSqlJs\\(\\); const buf = fs.readFileSync\\(''server/data/database.sqlite''\\); const db = new SQL.Database\\(buf\\); const r = db.exec\\(''SELECT DISTINCT feedback_categories FROM feedback WHERE feedback_categories IS NOT NULL AND feedback_categories != \\\\\"\"\\\\\"\" LIMIT 50''\\); if \\(r.length\\) r[0].values.forEach\\(v => console.log\\(v[0]\\)\\); }\\)\\(\\)\"\" 2>&1\")",
+      "Bash(powershell.exe -Command \"Test-Path ''C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard\\\\server\\\\node_modules\\\\sql.js''\")",
+      "Bash(powershell.exe -Command \"@''\nconst initSqlJs = require\\(''sql.js''\\);\nconst fs = require\\(''fs''\\);\n\\(async \\(\\) => {\n  const SQL = await initSqlJs\\(\\);\n  const buf = fs.readFileSync\\(''data/database.sqlite''\\);\n  const db = new SQL.Database\\(buf\\);\n  const r = db.exec\\(\"\"SELECT DISTINCT feedback_categories FROM feedback WHERE feedback_categories IS NOT NULL AND feedback_categories != '''' LIMIT 50\"\"\\);\n  if \\(r.length\\) r[0].values.forEach\\(v => console.log\\(v[0]\\)\\);\n}\\)\\(\\);\n''@ | Out-File -FilePath ''C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard\\\\server\\\\_tmp_query.js'' -Encoding utf8; Set-Location ''C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard\\\\server''; node _tmp_query.js 2>&1; Remove-Item _tmp_query.js\")",
+      "Bash(powershell.exe -Command \"$content = @''\nconst initSqlJs = require\\(''sql.js''\\);\nconst fs = require\\(''fs''\\);\n\\(async \\(\\) => {\n  const SQL = await initSqlJs\\(\\);\n  const buf = fs.readFileSync\\(''data/database.sqlite''\\);\n  const db = new SQL.Database\\(buf\\);\n  const sql = ''SELECT DISTINCT feedback_categories FROM feedback WHERE feedback_categories IS NOT NULL AND length\\(feedback_categories\\) > 0 LIMIT 50'';\n  const r = db.exec\\(sql\\);\n  if \\(r.length\\) r[0].values.forEach\\(v => console.log\\(v[0]\\)\\);\n}\\)\\(\\);\n''@; [System.IO.File]::WriteAllText\\(''C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard\\\\server\\\\_tmp_query.js'', $content\\); Set-Location ''C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard\\\\server''; node _tmp_query.js 2>&1; Remove-Item _tmp_query.js\")",
+      "Bash(powershell.exe -Command \"[System.IO.File]::WriteAllText\\(''C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard\\\\server\\\\_tmp_query.js'', ''const initSqlJs = require\\(String.fromCharCode\\(39\\)+String.fromCharCode\\(39\\)\\)''\\); Get-Content ''C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard\\\\server\\\\_tmp_query.js''\")",
+      "Bash(printf:*)",
+      "Bash(powershell.exe -Command \"Get-ChildItem -Path ''C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard'' -Recurse -Filter ''*.sqlite'' 2>$null | Select-Object -ExpandProperty FullName\")",
+      "Bash(powershell.exe:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(del \"C:\\\\Users\\\\alxsl\\\\merchant-profile-dashboard\\\\temp_insights.json\")",
+      "Bash(taskkill:*)",
+      "Bash(tasklist:*)"
+    ]
+  }
+}
