@@ -519,10 +519,20 @@ router.get('/triage', (req, res, next) => {
       }
     }
 
-    // Annotate each feedback ticket with linked insights
+    // Build persona lookup from scoring engine
+    let personaMap = {};
+    try {
+      const scoreResult = computeActiveScores();
+      for (const m of scoreResult.merchants) {
+        personaMap[m.merchant_id] = m.persona;
+      }
+    } catch (e) {}
+
+    // Annotate each feedback ticket with linked insights and persona
     for (const fb of feedback) {
       fb.linkedInsights = feedbackInsightMap[fb.jira_key] || [];
       fb.linkedInsightCount = fb.linkedInsights.length;
+      fb.persona = fb.merchant_id ? (personaMap[fb.merchant_id] || null) : null;
     }
 
     // Group by status with defined column order

@@ -8,6 +8,13 @@ function parseDisplayCategories(raw) {
   if (!raw) return []
   return raw.split(',').map(c => c.trim()).filter(Boolean).slice(0, 3)
 }
+
+function personaClass(persona) {
+  if (persona === 'Sam') return 'persona-sam'
+  if (persona === 'Charlie') return 'persona-charlie'
+  if (persona === 'Transitional') return 'persona-transitional'
+  return ''
+}
 </script>
 
 <template>
@@ -19,9 +26,10 @@ function parseDisplayCategories(raw) {
     </div>
     <div class="ticket-title">{{ ticket.title || ticket.summary || '(no title)' }}</div>
 
-    <!-- Triage: merchant name + linked insight badge -->
+    <!-- Triage: merchant name + persona badge + linked insight badge -->
     <div class="ticket-meta" v-if="mode === 'triage' && (ticket.merchant_name || ticket.linkedInsightCount)">
       <span class="meta-merchant" v-if="ticket.merchant_name">{{ ticket.merchant_name }}</span>
+      <span v-if="ticket.persona" class="persona-badge" :class="personaClass(ticket.persona)">{{ ticket.persona }}</span>
       <span v-if="ticket.linkedInsightCount > 0" class="linked-insight-badge">
         {{ ticket.linkedInsightCount }} insight{{ ticket.linkedInsightCount === 1 ? '' : 's' }}
       </span>
@@ -136,6 +144,18 @@ function parseDisplayCategories(raw) {
   font-size: 11px;
   color: var(--color-text-secondary);
 }
+
+.persona-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.persona-sam { background: #fef3c7; color: #92400e; }
+.persona-charlie { background: #dbeafe; color: #1e40af; }
+.persona-transitional { background: #ede9fe; color: #5b21b6; }
 
 .linked-insight-badge {
   font-size: 10px;
